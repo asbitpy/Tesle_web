@@ -1,0 +1,48 @@
+{
+  "correcto": true,
+  "paginas": [
+    {
+      "pagina": "index.html",
+      "h1": 1,
+      "recursos": 48
+    },
+    {
+      "pagina": "aire-acondicionado\\index.html",
+      "h1": 1,
+      "recursos": 27
+    },
+    {
+      "pagina": "electricidad\\index.html",
+      "h1": 1,
+      "recursos": 34
+    },
+    {
+      "pagina": "trabajos\\index.html",
+      "h1": 1,
+      "recursos": 42
+    }
+  ],
+  "videos": [
+    {
+      "archivo": "video-1.mp4",
+      "bytes": 1065295,
+      "sha256": "117b94040ecd641af4f6c70cfc4d123d10c2d53d6af1a0ecaf8d3fac9c61d6c2"
+    },
+    {
+      "archivo": "video-2.mp4",
+      "bytes": 1777955,
+      "sha256": "4d72b483826734a2fc22ea8a97502753450a2b5cb9c625341099e2872a2e7277"
+    },
+    {
+      "archivo": "video-3.mp4",
+      "bytes": 975851,
+      "sha256": "8fe6bdc595602267c4ea190a77ada60e615c0b5870c75e2d930aebbeca9bbc75"
+    },
+    {
+      "archivo": "video-4.mp4",
+      "bytes": 1048809,
+      "sha256": "33840865687c25bdc90b94369787fb8fd0444941991f8331ae65a3357b4bda38"
+    }
+  ],
+  "nota": "Validación estática y del contenedor MP4. La revisión de reproducción y de contenido visual del video se mantiene separada."
+}
