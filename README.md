@@ -4,9 +4,9 @@ Web estática con cuatro páginas: Inicio, Aire acondicionado, Electricidad y Tr
 
 ## Abrir
 
-Abrí dist/index.html en el navegador, o ejecutá desde esta carpeta:
+Abrí `index.html` en el navegador, o ejecutá desde esta carpeta:
 
-    python -m http.server 8765 --directory dist
+    python -m http.server 8765
 
 Luego abrí http://localhost:8765.
 
@@ -22,7 +22,7 @@ Luego abrí http://localhost:8765.
 ## Publicación
 
 - Sitio público: https://asbitpy.github.io/Tesle_web/
-- GitHub Pages se despliega automáticamente desde `dist/` al actualizar la rama `main`.
+- GitHub Pages publica desde la raíz (`/`) de la rama `main`. El punto de entrada es `index.html`.
 - Las páginas incluyen URL canónica, metadatos sociales, `robots.txt` y `sitemap.xml` para la URL pública.
 
 ## Pendientes opcionales
@@ -35,9 +35,7 @@ Luego abrí http://localhost:8765.
 
 ## Mantener
 
-Textos y plantillas: generar_sitio.py. Apariencia: dist/assets/estilos.css. Interacciones: dist/assets/sitio.js.
+Textos y plantillas: `generar_sitio.py`. Apariencia: `assets/estilos.css`. Interacciones: `assets/sitio.js`.
 
-Los originales se buscan en Descargas solo al regenerar. La web ya generada funciona con sus propias copias en dist/assets.
-
-No se hicieron commits ni push y no se publicó el sitio.
+Los originales se buscan en Descargas solo al regenerar. La web ya generada funciona con sus propias copias en `assets/`.
 

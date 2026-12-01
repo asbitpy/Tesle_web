@@ -5,7 +5,6 @@ from urllib.parse import quote
 import json, shutil
 
 RAIZ=Path(__file__).parent
-DIST=RAIZ/"dist"
 URL_SITIO="https://asbitpy.github.io/Tesle_web/"
 DESCARGAS=Path.home()/"Downloads"
 ARCHIVOS={
@@ -22,7 +21,7 @@ ARCHIVOS={
 "video-4.mp4":"WhatsApp Video 2026-11-30 at 3.50.02 PM.mp4",
 }
 for destino,origen in ARCHIVOS.items():
-    carpeta=DIST/"assets"
+    carpeta=RAIZ/"assets"
     carpeta.mkdir(parents=True,exist_ok=True)
     if (DESCARGAS/origen).is_file():
         shutil.copy2(DESCARGAS/origen,carpeta/destino)
@@ -146,12 +145,12 @@ for pagina,(titulo,descripcion,contenido) in PAGINAS.items():
     base="" if pagina=="inicio" else "../"
     ruta="" if pagina=="inicio" else f"{pagina}/"
     url=URL_SITIO+ruta
-    carpeta=DIST if pagina=="inicio" else DIST/pagina
+    carpeta=RAIZ if pagina=="inicio" else RAIZ/pagina
     carpeta.mkdir(parents=True,exist_ok=True)
     documento=f'''<!doctype html><html lang="es-PY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(titulo)}</title><meta name="description" content="{escape(descripcion)}"><meta name="robots" content="index,follow"><meta name="theme-color" content="#080a0b"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(titulo)}"><meta property="og:description" content="{escape(descripcion)}"><meta property="og:type" content="website"><meta property="og:locale" content="es_PY"><meta property="og:url" content="{url}"><meta property="og:image" content="{URL_SITIO}assets/cassette.jpeg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="{base}assets/estilos.css"><script defer src="{base}assets/sitio.js"></script><script type="application/ld+json">{json.dumps(ORGANIZACION,ensure_ascii=False)}</script></head><body>{cabecera(base,pagina)}<main id="contenido">{contenido()}</main>{pie(base)}</body></html>'''
     (carpeta/"index.html").write_text(documento,encoding="utf-8")
-(DIST/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL_SITIO}sitemap.xml\n",encoding="utf-8")
-(DIST/"sitemap.xml").write_text('''<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'''+"".join(f"  <url><loc>{URL_SITIO}{'' if pagina == 'inicio' else pagina + '/'}</loc></url>\n" for pagina in PAGINAS)+"</urlset>\n",encoding="utf-8")
-(DIST/".nojekyll").write_text("",encoding="utf-8")
-print(json.dumps({"paginas":len(PAGINAS),"material":len(ARCHIVOS),"salida":str(DIST)},ensure_ascii=False))
+(RAIZ/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL_SITIO}sitemap.xml\n",encoding="utf-8")
+(RAIZ/"sitemap.xml").write_text('''<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'''+"".join(f"  <url><loc>{URL_SITIO}{'' if pagina == 'inicio' else pagina + '/'}</loc></url>\n" for pagina in PAGINAS)+"</urlset>\n",encoding="utf-8")
+(RAIZ/".nojekyll").write_text("",encoding="utf-8")
+print(json.dumps({"paginas":len(PAGINAS),"material":len(ARCHIVOS),"salida":str(RAIZ)},ensure_ascii=False))
 
