@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asbitpy.github.io/Tesle_web/sitemap.xml

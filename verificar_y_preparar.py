@@ -33,9 +33,10 @@ css=(dist/'assets/estilos.css').read_text(encoding='utf-8')
 js=(dist/'assets/sitio.js').read_text(encoding='utf-8')
 html=html.replace('<link rel="stylesheet" href="assets/estilos.css">','<style>'+css+'</style>')
 html=html.replace('<script defer src="assets/sitio.js"></script>','')
-for nombre in set(re.findall(r'assets/[\w.-]+\.(?:jpeg|mp4)',html)):
+for nombre in set(re.findall(r'(?:src|href|data-ampliar)="(assets/[\w.-]+\.(?:jpeg|mp4))"',html)):
     datos=base64.b64encode((dist/nombre).read_bytes()).decode()
-    html=html.replace(nombre,('data:video/mp4;base64,' if nombre.endswith('.mp4') else 'data:image/jpeg;base64,')+datos)
+    uri=('data:video/mp4;base64,' if nombre.endswith('.mp4') else 'data:image/jpeg;base64,')+datos
+    html=html.replace(f'"{nombre}"',f'"{uri}"')
 html=html.replace('<section class="seccion clara"><div class="contenedor"><div class="encabezado-seccion"><div><p class="ceja">Nuestro trabajo, de cerca</p>','<section class="seccion clara" id="trabajos"><div class="contenedor"><div class="encabezado-seccion"><div><p class="ceja">Nuestro trabajo, de cerca</p>',1)
 html=html.replace('<section class="seccion"><div class="contenedor electricidad-bloque">','<section class="seccion" id="electricidad"><div class="contenedor electricidad-bloque">')
 html=html.replace('href="aire-acondicionado/index.html"','href="#refrigeracion"').replace('href="electricidad/index.html"','href="#electricidad"').replace('href="trabajos/index.html#en-obra"','href="#trabajos"').replace('href="trabajos/index.html"','href="#trabajos"').replace('href="index.html"','href="#contenido"')

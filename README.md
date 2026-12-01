@@ -19,10 +19,15 @@ Luego abrí http://localhost:8765.
 - Logo original presentado mediante un recorte visual SVG, sin redibujarlo.
 - No hay base de datos, envío automático de mensajes ni almacenamiento de consultas.
 
-## Antes de publicar
+## Publicación
 
-- Confirmar dominio y alojamiento; añadir URL canónica, sitemap y metadatos de imagen social con las URLs definitivas.
-- Quitar noindex,nofollow de las páginas y Disallow de robots.txt después de aprobar la publicación.
+- Sitio público: https://asbitpy.github.io/Tesle_web/
+- GitHub Pages se despliega automáticamente desde `dist/` al actualizar la rama `main`.
+- Las páginas incluyen URL canónica, metadatos sociales, `robots.txt` y `sitemap.xml` para la URL pública.
+
+## Pendientes opcionales
+
+- Configurar un dominio propio cuando esté definido.
 - Confirmar horarios, condiciones de visita y garantías si se desea mostrarlos; se omitieron datos sin confirmar.
 - Confirmar la descripción concreta y ubicación de los trabajos antes de agregar casos detallados.
 - La fuente se obtiene de Google Fonts, con alternativas locales. Puede alojarse localmente cuando esté disponible la descarga.
